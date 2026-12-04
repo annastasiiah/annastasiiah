@@ -130,17 +130,18 @@ The project combines my passion for **software development, D&amp;D, games, and 
 
 ### 🏆 &nbsp;Achievement Hunter — Steam Achievement Tracker
 
-<img src="https://img.shields.io/badge/Status-In%20Development-C9848F?style=for-the-badge&labelColor=FBEFE7" alt="Status: In Development">
+<img src="https://img.shields.io/badge/Status-Completed-C9848F?style=for-the-badge&labelColor=FBEFE7" alt="Status: Completed">
 
 <img src="https://img.shields.io/badge/Python-F4C2C2?style=for-the-badge&logo=python&logoColor=5C4033" alt="Python">
 <img src="https://img.shields.io/badge/Django-E8D5B7?style=for-the-badge&logo=django&logoColor=5C4033" alt="Django">
 <img src="https://img.shields.io/badge/Django%20REST%20Framework-F4C2C2?style=for-the-badge&logo=django&logoColor=5C4033" alt="Django REST Framework">
-<img src="https://img.shields.io/badge/Electron-E8D5B7?style=for-the-badge&logo=electron&logoColor=5C4033" alt="Electron">
-<img src="https://img.shields.io/badge/React-F4C2C2?style=for-the-badge&logo=react&logoColor=5C4033" alt="React">
-<img src="https://img.shields.io/badge/TypeScript-E8D5B7?style=for-the-badge&logo=typescript&logoColor=5C4033" alt="TypeScript">
-<img src="https://img.shields.io/badge/Vite-F4C2C2?style=for-the-badge&logo=vite&logoColor=5C4033" alt="Vite">
-<img src="https://img.shields.io/badge/REST%20API-E8D5B7?style=for-the-badge" alt="REST API">
+<img src="https://img.shields.io/badge/SQLite-E8D5B7?style=for-the-badge&logo=sqlite&logoColor=5C4033" alt="SQLite">
+<img src="https://img.shields.io/badge/Electron-F4C2C2?style=for-the-badge&logo=electron&logoColor=5C4033" alt="Electron">
+<img src="https://img.shields.io/badge/React-E8D5B7?style=for-the-badge&logo=react&logoColor=5C4033" alt="React">
+<img src="https://img.shields.io/badge/TypeScript-F4C2C2?style=for-the-badge&logo=typescript&logoColor=5C4033" alt="TypeScript">
+<img src="https://img.shields.io/badge/Vite-E8D5B7?style=for-the-badge&logo=vite&logoColor=5C4033" alt="Vite">
 <img src="https://img.shields.io/badge/Steam%20Web%20API-F4C2C2?style=for-the-badge&logo=steam&logoColor=5C4033" alt="Steam Web API">
+<img src="https://img.shields.io/badge/Vitest-E8D5B7?style=for-the-badge&logo=vitest&logoColor=5C4033" alt="Vitest">
 
 <a href="https://github.com/annastasiiah/achievement-hunter"><img src="https://img.shields.io/github/languages/top/annastasiiah/achievement-hunter?style=flat-square&labelColor=FBEFE7&color=E8D5B7" alt="Top language"></a>
 <a href="https://github.com/annastasiiah/achievement-hunter"><img src="https://img.shields.io/github/stars/annastasiiah/achievement-hunter?style=flat-square&labelColor=FBEFE7&color=F4C2C2" alt="Stars"></a>
@@ -150,9 +151,9 @@ The project combines my passion for **software development, D&amp;D, games, and 
 
 </div>
 
-**Achievement Hunter** is a desktop application for tracking Steam game achievements, planning completion goals, and exploring gaming progress.
+**Achievement Hunter** is a completed desktop application for Steam players who love collecting achievements.
 
-The project is currently in active development. The Electron desktop shell and the React interface are already in place, and a Django REST Framework backend is being built behind them to store the game library, synchronize achievements, and power the statistics.
+Users sign in with their Steam account, and the app imports their game library, playtime, and achievements, then shows completion progress for every game, the achievements still missing, and the easiest ones to unlock next. A Django REST Framework backend talks to the Steam Web API and stores the data, while an Electron + React app presents it in a dark-fantasy dashboard.
 
 #### 🛠️ &nbsp;Tech &amp; Features
 
@@ -164,12 +165,12 @@ The project is currently in active development. The Electron desktop shell and t
 
 **Backend**
 
-- 🐍 &nbsp;Python &amp; Django
-- 🔌 &nbsp;Django REST Framework
-- 🗄️ &nbsp;Django ORM and migrations
-- ⚙️ &nbsp;REST API for games and achievements
-- 🩺 &nbsp;Health-check endpoint
-- 🛠️ &nbsp;Django admin interface
+- 🐍 &nbsp;Python 3.13, Django &amp; DRF
+- 🔑 &nbsp;Steam OpenID login with server-side verification and replay protection
+- 🔐 &nbsp;Desktop login with one-time codes + PKCE and hashed API tokens
+- 🔗 &nbsp;Steam Web API client with timeouts, rate-limit and privacy handling
+- 🔄 &nbsp;Incremental library and achievement sync with caching
+- 🗄️ &nbsp;Shared game data, per-user progress, no N+1 queries
 - 📦 &nbsp;uv-managed Python dependencies
 
 </td>
@@ -177,26 +178,25 @@ The project is currently in active development. The Electron desktop shell and t
 
 **Desktop &amp; Frontend**
 
-- 🖥️ &nbsp;Electron desktop application
-- ⚛️ &nbsp;React &amp; TypeScript
-- ⚡ &nbsp;Vite
-- 🗂️ &nbsp;Overview, My Games, Achievements, Quest Log, and Statistics pages
-- 🎮 &nbsp;Game detail view with per-game achievements
-- 🔎 &nbsp;Search, status filters, and sorting
-- 📊 &nbsp;Progress bars, XP, and completion indicators
+- 🖥️ &nbsp;Electron with sandboxed preload and an IPC allowlist
+- ⚛️ &nbsp;React 19, TypeScript &amp; Vite
+- 🎮 &nbsp;Game library with search, filters, and sorting
+- 🏅 &nbsp;Achievements with icons, unlock dates, and rarity
+- 🎯 &nbsp;Quest Log: the next achievements to hunt
+- 📈 &nbsp;Statistics dashboard and monthly unlock chart
+- ⚠️ &nbsp;Clear warnings for private Steam profiles
 
 </td>
 <td width="34%" valign="top">
 
-**Planned &amp; In Progress**
+**Quality &amp; Security**
 
-- 🔗 &nbsp;Steam Web API integration
-- 🔄 &nbsp;Game library and achievement synchronization
-- 🎯 &nbsp;Completion goals and a personal quest log
-- 🏅 &nbsp;Rare and hardest achievement tracking
-- 📈 &nbsp;Playtime and completion statistics
-- 💾 &nbsp;Local persistence of gaming progress
-- 📦 &nbsp;Packaged cross-platform desktop builds
+- 🧪 &nbsp;Django tests for auth, sync, and the API
+- 🧪 &nbsp;Vitest + Testing Library for the UI
+- 🔒 &nbsp;Steam API key kept on the server only
+- 🛡️ &nbsp;Strict Content Security Policy
+- ⚙️ &nbsp;Environment-based settings with `.env.example`
+- 📦 &nbsp;Cross-platform builds with electron-builder
 
 </td>
 </tr>
@@ -204,7 +204,7 @@ The project is currently in active development. The Electron desktop shell and t
 
 </div>
 
-The project brings together my interests in **games, data, and software development**, and is my first step into building a cross-platform desktop application.
+The project brings together my interests in **games, data, and software development**, and was my first cross-platform desktop application.
 
 ---
 
@@ -327,6 +327,8 @@ The project combines my background in **Mathematics and Statistics** with my int
 <img src="https://img.shields.io/badge/HTML-E8D5B7?style=for-the-badge&logo=html5&logoColor=5C4033" alt="HTML">
 <img src="https://img.shields.io/badge/CSS-F4C2C2?style=for-the-badge&logo=css3&logoColor=5C4033" alt="CSS">
 <img src="https://img.shields.io/badge/Vite-E8D5B7?style=for-the-badge&logo=vite&logoColor=5C4033" alt="Vite">
+<img src="https://img.shields.io/badge/Electron-F4C2C2?style=for-the-badge&logo=electron&logoColor=5C4033" alt="Electron">
+<img src="https://img.shields.io/badge/SQLite-E8D5B7?style=for-the-badge&logo=sqlite&logoColor=5C4033" alt="SQLite">
 
 </div>
 
